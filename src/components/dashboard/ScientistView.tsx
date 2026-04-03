@@ -4,10 +4,12 @@
 import React, { useState } from 'react';
 import KnowledgeGraph from '@/components/graph/KnowledgeGraph';
 import SummaryDrawer from '@/components/graph/SummaryDrawer';
+import NLPAnalyzer from '@/components/dashboard/NLPAnalyzer';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-import { Search, Database, Network, Microscope } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Search, Database, Network, Microscope, BrainCircuit } from 'lucide-react';
 
 export default function ScientistView() {
   const [selectedNode, setSelectedNode] = useState<any | null>(null);
@@ -17,31 +19,42 @@ export default function ScientistView() {
   return (
     <div className="grid grid-cols-12 gap-6 h-full">
       <div className="col-span-12 lg:col-span-8 flex flex-col gap-6">
-        <Card className="flex-1 bg-card/40 border-border/50 backdrop-blur-sm overflow-hidden flex flex-col">
-          <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 py-4">
-            <div className="flex items-center gap-3">
-              <Network className="w-5 h-5 text-primary" />
-              <CardTitle className="text-xl font-headline">Neural Bioscience Map</CardTitle>
-            </div>
-            <div className="flex items-center gap-3">
-              <Select value={filterType} onValueChange={setFilterType}>
-                <SelectTrigger className="w-[180px] bg-background/50 border-white/10">
-                  <SelectValue placeholder="Filter Entity" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="All">All Entities</SelectItem>
-                  <SelectItem value="Radiation Type">Radiation Types</SelectItem>
-                  <SelectItem value="Biological Sample">Bio-Samples</SelectItem>
-                  <SelectItem value="Experiment">Experiments</SelectItem>
-                  <SelectItem value="Gene">Genetics</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </CardHeader>
-          <CardContent className="p-0 flex-1 min-h-[600px] relative">
-            <KnowledgeGraph onNodeClick={setSelectedNode} filterType={filterType} />
-          </CardContent>
-        </Card>
+        <Tabs defaultValue="map" className="flex-1 flex flex-col">
+          <Card className="flex-1 bg-card/40 border-border/50 backdrop-blur-sm overflow-hidden flex flex-col">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 py-4">
+              <div className="flex items-center gap-3">
+                <Network className="w-5 h-5 text-primary" />
+                <CardTitle className="text-xl font-headline">Intelligence Workspace</CardTitle>
+              </div>
+              <TabsList className="bg-background/50 border border-white/5">
+                <TabsTrigger value="map" className="gap-2"><Network className="w-4 h-4" /> Graph Map</TabsTrigger>
+                <TabsTrigger value="nlp" className="gap-2"><BrainCircuit className="w-4 h-4" /> Live NLP</TabsTrigger>
+              </TabsList>
+            </CardHeader>
+            <CardContent className="p-0 flex-1 min-h-[600px] relative">
+              <TabsContent value="map" className="m-0 h-full">
+                <div className="absolute top-4 right-4 z-10">
+                  <Select value={filterType} onValueChange={setFilterType}>
+                    <SelectTrigger className="w-[180px] bg-background/80 backdrop-blur-md border-white/10">
+                      <SelectValue placeholder="Filter Entity" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="All">All Entities</SelectItem>
+                      <SelectItem value="Radiation Type">Radiation Types</SelectItem>
+                      <SelectItem value="Biological Sample">Bio-Samples</SelectItem>
+                      <SelectItem value="Experiment">Experiments</SelectItem>
+                      <SelectItem value="Gene">Genetics</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <KnowledgeGraph onNodeClick={setSelectedNode} filterType={filterType} />
+              </TabsContent>
+              <TabsContent value="nlp" className="m-0 p-6 h-full overflow-y-auto">
+                <NLPAnalyzer />
+              </TabsContent>
+            </CardContent>
+          </Card>
+        </Tabs>
       </div>
 
       <div className="col-span-12 lg:col-span-4 flex flex-col gap-6">
