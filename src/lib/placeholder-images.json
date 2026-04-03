@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-nasa",
+      "description": "NASA deep space exploration",
+      "imageUrl": "https://picsum.photos/seed/nasa1/1200/800",
+      "imageHint": "nasa space"
+    },
+    {
+      "id": "profile-astronaut",
+      "description": "Astronaut profile",
+      "imageUrl": "https://picsum.photos/seed/nasa-astronaut/200/200",
+      "imageHint": "astronaut profile"
+    }
+  ]
 }
